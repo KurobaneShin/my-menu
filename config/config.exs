@@ -7,9 +7,79 @@
 # General application configuration
 import Config
 
+config :ex_cldr, default_backend: MyMenu.Cldr
+config :ash_oban, pro?: false
+
+config :my_menu, Oban,
+  engine: Oban.Engines.Basic,
+  notifier: Oban.Notifiers.Postgres,
+  queues: [default: 10],
+  repo: MyMenu.Repo,
+  plugins: [{Oban.Plugins.Cron, []}]
+
+config :ash_graphql, authorize_update_destroy_with_error?: true
+
+config :ash,
+  allow_forbidden_field_for_relationships_by_default?: true,
+  include_embedded_source_by_default?: false,
+  show_keysets_for_all_actions?: false,
+  default_page_type: :keyset,
+  policies: [no_filter_static_forbidden_reads?: false],
+  keep_read_action_loads_when_loading?: false,
+  default_actions_require_atomic?: true,
+  read_action_after_action_hooks_in_order?: true,
+  bulk_actions_default_to_errors?: true,
+  transaction_rollback_on_error?: true,
+  known_types: [AshMoney.Types.Money],
+  custom_types: [money: AshMoney.Types.Money]
+
+config :spark,
+  formatter: [
+    remove_parens?: true,
+    "Ash.Resource": [
+      section_order: [
+        :account,
+        :balance,
+        :transfer,
+        :admin,
+        :authentication,
+        :token,
+        :user_identity,
+        :postgres,
+        :graphql,
+        :resource,
+        :code_interface,
+        :actions,
+        :policies,
+        :pub_sub,
+        :preparations,
+        :changes,
+        :validations,
+        :multitenancy,
+        :attributes,
+        :relationships,
+        :calculations,
+        :aggregates,
+        :identities
+      ]
+    ],
+    "Ash.Domain": [
+      section_order: [
+        :admin,
+        :graphql,
+        :resources,
+        :policies,
+        :authorization,
+        :domain,
+        :execution
+      ]
+    ]
+  ]
+
 config :my_menu,
   ecto_repos: [MyMenu.Repo],
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime],
+  ash_domains: [MyMenu.Ledger, MyMenu.Accounts, MyMenu.Orgs]
 
 # Configures the endpoint
 config :my_menu, MyMenuWeb.Endpoint,

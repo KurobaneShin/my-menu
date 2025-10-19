@@ -1,4 +1,5 @@
 import Config
+config :ash, policies: [show_policy_breakdowns?: true]
 
 # Configure your database
 config :my_menu, MyMenu.Repo,
@@ -64,7 +65,7 @@ config :my_menu, MyMenuWeb.Endpoint,
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :my_menu, dev_routes: true
+config :my_menu, dev_routes: true, token_signing_secret: "GtN/dp4jVXiICQyObNcx3rn3yfJoQgjq"
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"
