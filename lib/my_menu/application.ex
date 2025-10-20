@@ -39,10 +39,4 @@ defmodule MyMenu.Application do
     MyMenuWeb.Endpoint.config_change(changed, removed)
     :ok
   end
-
-  def all_tenants() do
-    for org <- MyMenu.Orgs.all_organizations!() do
-      org.schema
-    end
-  end
 end

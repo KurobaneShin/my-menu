@@ -22,8 +22,8 @@ defmodule MyMenu.Repo do
 
   @impl true
   def all_tenants do
-    MyMenu.Orgs.all_organizations!()
-    |> Enum.map(& &1.slug)
-    |> Enum.map(fn org -> org.slug |> then(&"org_#{&1}") end)
+    MyMenu.Orgs.Org
+    |> Ash.read!()
+    |> Enum.map(fn org -> "org_#{org.slug}" end)
   end
 end

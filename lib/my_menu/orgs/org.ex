@@ -1,11 +1,9 @@
 defmodule MyMenu.Orgs.Org do
   require Ash.Resource.Change.Builtins
-  require Ash.Resource.Change.Builtins
 
   use Ash.Resource,
     domain: MyMenu.Orgs,
     data_layer: AshPostgres.DataLayer,
-    # authorizers: [Ash.Policy.Authorizer],
     extensions: [AshAuthentication]
 
   postgres do

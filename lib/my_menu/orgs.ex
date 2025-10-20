@@ -9,9 +9,6 @@ defmodule MyMenu.Orgs do
     resource MyMenu.Orgs.Org
     resource MyMenu.Orgs.Product
     resource MyMenu.Orgs.Sections
-  end
-
-  def all_organizations! do
-    Ash.read!(MyMenu.Orgs.Org)
+    resource MyMenu.Orgs.Bla
   end
 end
