@@ -21,25 +21,11 @@ defmodule MyMenu.Orgs.Product do
   attributes do
     uuid_v7_primary_key :id
 
-    attribute :name, :string do
-      allow_nil? false
-    end
-
-    attribute :price, :money do
-      allow_nil? false
-    end
-
-    attribute :cover_image_url, :string do
-      allow_nil? false
-    end
-
-    attribute :description, :string do
-      allow_nil? false
-    end
-
-    attribute :images, {:array, :string} do
-      allow_nil? false
-    end
+    attribute :name, :string, allow_nil?: false
+    attribute :price, :money, allow_nil?: false
+    attribute :cover_image_url, :string, allow_nil?: false
+    attribute :description, :string, allow_nil?: false
+    attribute :images, {:array, :string}, allow_nil?: false
 
     update_timestamp :updated_at
   end

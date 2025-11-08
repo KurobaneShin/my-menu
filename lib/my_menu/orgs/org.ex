@@ -26,6 +26,7 @@ defmodule MyMenu.Orgs.Org do
 
       change fn changeset, _context ->
         name = Ash.Changeset.get_attribute(changeset, :name)
+
         slug =
           name
           |> String.downcase()
@@ -34,7 +35,6 @@ defmodule MyMenu.Orgs.Org do
         Ash.Changeset.force_change_attribute(changeset, :slug, slug)
       end
     end
-
   end
 
   attributes do

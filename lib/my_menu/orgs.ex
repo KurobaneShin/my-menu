@@ -9,6 +9,7 @@ defmodule MyMenu.Orgs do
     resource MyMenu.Orgs.Org
     resource MyMenu.Orgs.Product
     resource MyMenu.Orgs.Sections
-    resource MyMenu.Orgs.Bla
+    resource MyMenu.Orgs.ProductOptionGroup
+    resource MyMenu.Orgs.ProductOption
   end
 end

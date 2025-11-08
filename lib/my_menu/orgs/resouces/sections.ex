@@ -21,22 +21,10 @@ defmodule MyMenu.Orgs.Sections do
   attributes do
     uuid_v7_primary_key :id
 
-    attribute :title, :string do
-      allow_nil? false
-    end
-
-    attribute :description, :string do
-      allow_nil? false
-    end
-
-    attribute :image_url, :string do
-      allow_nil? false
-    end
-
-    attribute :position, :integer do
-      allow_nil? false
-      default 0
-    end
+    attribute :title, :string, allow_nil?: false
+    attribute :description, :string, allow_nil?: false
+    attribute :image_url, :string, allow_nil?: false
+    attribute :position, :integer, allow_nil?: false, default: 0
 
     update_timestamp :updated_at
   end
