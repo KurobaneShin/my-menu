@@ -18,6 +18,10 @@ defmodule MyMenu.Orgs.Org do
     end
   end
 
+  code_interface do
+    define :create_org, action: :create
+  end
+
   actions do
     defaults [:read]
 

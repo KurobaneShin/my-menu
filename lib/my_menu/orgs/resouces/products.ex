@@ -2,16 +2,29 @@ defmodule MyMenu.Orgs.Product do
   use Ash.Resource,
     domain: MyMenu.Orgs,
     data_layer: AshPostgres.DataLayer,
-    authorizers: [Ash.Policy.Authorizer],
+    # authorizers: [Ash.Policy.Authorizer],
     extensions: [AshAuthentication]
 
   postgres do
     table "products"
     repo MyMenu.Repo
+
+    references do
+      reference :section, index?: true, on_delete: :delete
+    end
+  end
+
+  code_interface do
+    define :create_product, action: :create
+    define :read_products, action: :read
   end
 
   actions do
     defaults [:read]
+
+    create :create do
+      accept [:name, :price, :cover_image_url, :description, :images, :section_id]
+    end
   end
 
   multitenancy do
@@ -31,6 +44,6 @@ defmodule MyMenu.Orgs.Product do
   end
 
   relationships do
-    belongs_to :section, MyMenu.Orgs.Sections, allow_nil?: false, public?: true
+    belongs_to :section, MyMenu.Orgs.Sections, allow_nil?: false, public?: true, sort: [:position]
   end
 end

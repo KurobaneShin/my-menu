@@ -8,6 +8,18 @@ defmodule MyMenu.Orgs.ProductOptionGroup do
     repo MyMenu.Repo
   end
 
+  code_interface do
+    define :create_product_option_group, action: :create
+  end
+
+  actions do
+    defaults [:read]
+
+    create :create do
+      accept [:name, :description, :min_select, :max_select, :order, :product_id]
+    end
+  end
+
   multitenancy do
     strategy :context
   end

@@ -2,7 +2,7 @@ defmodule MyMenu.Orgs.Sections do
   use Ash.Resource,
     domain: MyMenu.Orgs,
     data_layer: AshPostgres.DataLayer,
-    authorizers: [Ash.Policy.Authorizer],
+    # authorizers: [Ash.Policy.Authorizer],
     extensions: [AshAuthentication]
 
   postgres do
@@ -10,8 +10,19 @@ defmodule MyMenu.Orgs.Sections do
     repo MyMenu.Repo
   end
 
+  code_interface do
+    define :create_section, action: :create
+    define :read_sections, action: :read
+  end
+
   actions do
-    defaults [:read]
+    read :read do
+      prepare build(default_sort: [:position])
+    end
+
+    create :create do
+      accept [:title, :description, :image_url, :position]
+    end
   end
 
   multitenancy do

@@ -6,6 +6,10 @@ defmodule MyMenu.Orgs.ProductOption do
   postgres do
     table "product_options"
     repo MyMenu.Repo
+
+    references do
+      reference :product_option_group, index?: true, on_delete: :delete
+    end
   end
 
   multitenancy do

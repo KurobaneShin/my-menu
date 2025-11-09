@@ -11,5 +11,6 @@ defmodule MyMenu.Orgs do
     resource MyMenu.Orgs.Sections
     resource MyMenu.Orgs.ProductOptionGroup
     resource MyMenu.Orgs.ProductOption
+    resource MyMenu.Orgs.Client
   end
 end
